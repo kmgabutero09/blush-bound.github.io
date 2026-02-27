@@ -1,0 +1,1206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chic Shop | E-Commerce</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <header class="hero">
+        <div class="hero-overlay">
+            <div class="logo-container">
+                <i class="fa-solid fa-bag-shopping main-logo"></i>
+                <h1>Blush & Bound</h1>
+                <p>Beyond fashion: Clothing that moves with you.</p>
+            </div>
+        </div>
+    </header>
+
+    <nav class="category-nav">
+
+        <div class="icon-group">
+            <button class="cat-btn" onclick="filterItems('dress')"><i class="fa-solid fa-person-dress"></i><span>Dress</span></button>
+            <button class="cat-btn" onclick="filterItems('accessories')"><i class="fa-solid fa-gem"></i><span>Accs</span></button>
+            <button class="cat-btn" onclick="filterItems('shoes')"><i class="fa-solid fa-shoe-prints"></i><span>Shoes</span></button>
+            <button class="cat-btn" onclick="filterItems('pants')"><i class="fa-solid fa-scissors"></i><span>Pants</span></button>
+            <button class="cat-btn" onclick="filterItems('skirt')"><i class="fa-solid fa-vest"></i><span>Skirt</span></button>
+        </div>
+        <nav class="category-nav">
+    <div class="icon-group">
+        </div>
+    <div class="action-icons">
+        <div class="icon-badge" onclick="openCart()">
+            <i class="fa-solid fa-cart-shopping"></i>
+            <span class="badge" id="cart-count">0</span>
+        </div>
+        <div class="icon-badge" onclick="openMessages()">
+            <i class="fa-solid fa-comment-dots"></i>
+            <span class="badge" id="msg-count">3</span>
+        </div>
+    </div>
+
+
+    <div id="cart-page" class="cart-overlay">
+    <div class="cart-header">
+        <button onclick="closeCart()" class="back-btn"><i class="fa-solid fa-arrow-left"></i></button>
+        <h2>Shopping Cart (<span id="cart-title-count">0</span>)</h2>
+        <span class="edit-text">Edit</span>
+    </div>
+
+    <div id="cart-items-list" class="cart-body">
+        <div class="empty-msg">Your cart is empty.</div>
+    </div>
+
+    <div class="cart-footer">
+    <div class="all-select">
+        <input type="checkbox" id="select-all" onclick="toggleSelectAll()">
+        <label for="select-all">All</label>
+    </div>
+    <div class="total-section">
+        <span class="total-label" id="footer-total-price">₱0</span>
+        <button class="checkout-btn" onclick="processCheckout()">
+            Check Out (<span id="footer-checkout-count">0</span>)
+        </button>
+    </div>
+    </div>
+</div>
+
+
+
+
+
+
+</nav>
+    </nav>
+
+    <main id="main-content">
+        <div class="product-grid" id="product-display">
+            <div class="product-card" data-category="dress">
+                <div class="image-container">
+                    <img src="image/Maxi-Dress1.jpg" alt="Maxi Dress">
+                </div>
+                <div class="info">
+                    <h3>Floral Dress</h3>
+                    <p>Flowing cream maxi dress with delicate lace detail—perfect for a day out.</p>
+                    <button class="add-btn" onclick="addToCart('Floral Dress', 650, 'image/Maxi-Dress1.jpg')">Add to Cart</button>
+                    <span class="price">₱650.00</span>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="dress">
+                <div class="image-container">
+                    <img src="image/Maxi-Dress2.jpg" alt="Maxi Dress">
+                </div>
+                <div class="info">
+                    <h3>Puff Dress</h3>
+                    <p>Beautiful puff-sleeve maxi in soft cotton.</p>
+                    <button class="add-btn" onclick="addToCart('Puff Dress', 700, 'image/Maxi-Dress2.jpg')">Add to Cart</button>
+                    <span class="price">₱700.00</span>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="dress">
+                <div class="image-container">
+                    <img src="image/Maxi-Dress3.jpg" alt="Maxi Dress">
+                </div>
+                <div class="info">
+                    <h3>Formal Brown Dress</h3>
+                    <p>Elegant chocolate maxi with sleek silhouette, great for formal nights.</p>
+                    <button class="add-btn" onclick="addToCart('Formal Brown Dress', 500, 'image/Maxi-Dress3.jpg')">Add to Cart</button>
+                    <span class="price">₱500.00</span>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="dress">
+                <div class="image-container">
+                    <img src="image/Maxi-Dress4.jpg" alt="Maxi Dress">
+                </div>
+                <div class="info">
+                    <h3>Date Night Dress</h3>
+                    <p>Sultry light brown maxi with slit hem and ruffled neckline—ideal for romantic evenings.</p>
+                    <button class="add-btn" onclick="addToCart('Date Night Dress', 650, 'image/Maxi-Dress4.jpg')">Add to Cart</button>
+                    <span class="price">₱650.00</span>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="dress">
+                <div class="image-container">
+                    <img src="image/Maxi-Dress5.jpg" alt="Maxi Dress">
+                </div>
+                <div class="info">
+                    <h3>Casual Maxi Dress</h3>
+                    <p>Relaxed maxi dress with handy side pockets and breathable fabric.</p>
+                    <button class="add-btn" onclick="addToCart('Casual Maxi Dress', 900, 'image/Maxi-Dress5.jpg')">Add to Cart</button>
+                    <span class="price">₱900.00</span>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="dress">
+                <div class="image-container">
+                    <img src="image/Maxi-Dress6.jpg" alt="Maxi Dress">
+                </div>
+                <div class="info">
+                    <h3>Green Casual Dress</h3>
+                    <p>Perfect for casual events.</p>
+                    <button class="add-btn" onclick="addToCart('Green Casual Dress', 600, 'image/Maxi-Dress6.jpg')">Add to Cart</button>
+                    <span class="price">₱600.00</span>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="dress">
+                <div class="image-container">
+                    <img src="image/Maxi-Dress7.jpg" alt="Maxi Dress">
+                </div>
+                <div class="info">
+                    <h3>Matcha Dress</h3>
+                    <p>Soft matcha green maxi with a relaxed fit and comfortable fabric.</p>
+                    <button class="add-btn" onclick="addToCart('Matcha Dress', 550, 'image/Maxi-Dress7.jpg')">Add to Cart</button>
+                    <span class="price">₱550.00</span>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="dress">
+                <div class="image-container">
+                    <img src="image/Maxi-Dress8.jpg" alt="Maxi Dress">
+                </div>
+                <div class="info">
+                    <h3>Light Green Dress</h3>
+                    <p>Perfect for casual outings with a soft, light green hue.</p>
+                    <button class="add-btn" onclick="addToCart('Light Green Dress', 750, 'image/Maxi-Dress8.jpg')">Add to Cart</button>
+                    <span class="price">₱750.00</span>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="dress">
+                <div class="image-container">
+                    <img src="image/Maxi-Dress9.jpg" alt="Maxi Dress">
+                </div>
+                <div class="info">
+                    <h3>Church Dress</h3>
+                    <p>Good for formal church events with a modest silhouette.</p>
+                    <button class="add-btn" onclick="addToCart('Church Dress', 450, 'image/Maxi-Dress9.jpg')">Add to Cart</button>
+                    <span class="price">₱450.00</span>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="dress">
+                <div class="image-container">
+                    <img src="image/Maxi-Dress10.jpg" alt="Maxi Dress">
+                </div>
+                <div class="info">
+                    <h3>Floral Puff Dress</h3>
+                    <p>Beautiful floral pattern with puff sleeves and a comfortable fit.</p>
+                    <button class="add-btn" onclick="addToCart('Floral Puff Dress', 1200, 'image/Maxi-Dress10.jpg')">Add to Cart</button>
+                    <span class="price">₱1,200.00</span>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="dress">
+                <div class="image-container">
+                    <img src="image/Maxi-Dress11.jpg" alt="Maxi Dress">
+                </div>
+                <div class="info">
+                    <h3>Blue Sleeveless Dress</h3>
+                    <p>Blue sleeveless maxi with a relaxed fit and comfortable fabric.</p>
+                    <button class="add-btn" onclick="addToCart('Blue Sleeveless Dress', 900, 'image/Maxi-Dress11.jpg')">Add to Cart</button>
+                    <span class="price">₱900.00</span>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="dress">
+                <div class="image-container">
+                    <img src="image/Maxi-Dress12.jpg" alt="Maxi Dress">
+                </div>
+                <div class="info">
+                    <h3>Kyutie Baby-Blue Dress</h3>
+                    <p>Soft baby blue maxi dress with a comfortable fit and cute design.</p>
+                    <button class="add-btn" onclick="addToCart('Kyutie Baby-Blue Dress', 800, 'image/Maxi-Dress12.jpg')">Add to Cart</button>
+                    <span class="price">₱800.00</span>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="dress">
+                <div class="image-container">
+                    <img src="image/Maxi-Dress13.jpg" alt="Maxi Dress">
+                </div>
+                <div class="info">
+                    <h3>Beach Blue Dress</h3>
+                    <p>Perfect for beach outings with a soft blue hue and comfortable fit.</p>
+                    <button class="add-btn" onclick="addToCart('Beach Blue Dress', 650, 'image/Maxi-Dress13.jpg')">Add to Cart</button>
+                    <span class="price">₱650.00</span>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="dress">
+                <div class="image-container">
+                    <img src="image/Maxi-Dress14.jpg" alt="Maxi Dress">
+                </div>
+                <div class="info">
+                    <h3>Formal Cream Dress</h3>
+                    <p>Sunset ombre maxi, vibrant gradient for statement look.</p>
+                    <button class="add-btn" onclick="addToCart('Formal Cream Dress', 900, 'image/Maxi-Dress14.jpg')">Add to Cart</button>
+                    <span class="price">₱900.00</span>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="dress">
+                <div class="image-container">
+                    <img src="image/short-dress1.jpg" alt="Short Dress">
+                </div>
+                <div class="info">
+                    <h3>Floral Sleeveless Dress</h3>
+                    <p> Floral Print Lace-Up Shoulders Summer Cami Dress Without Blouse</p>
+                    <button class="add-btn" onclick="addToCart('Floral Sleeveless Dress', 900, 'image/short-dress1.jpg')">Add to Cart</button>
+                    <span class="price">₱900.00</span>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="dress">
+                <div class="image-container">
+                    <img src="image/short-dress2.jpg" alt="Short Dress">
+                </div>
+                <div class="info">
+                    <h3>Minimalist short Dress</h3>
+                    <p>Minimalist design with clean lines and comfortable fit.</p>
+                    <button class="add-btn" onclick="addToCart('Minimalist short Dress', 500, 'image/short-dress2.jpg')">Add to Cart</button>
+                    <span class="price">₱500.00</span>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="dress">
+                <div class="image-container">
+                    <img src="image/short-dress3.jpg" alt="Short Dress">
+                </div>
+                <div class="info">
+                    <h3>Party Dress</h3>
+                    <p>Perfect for special occasions with a stylish and elegant design.</p>
+                    <button class="add-btn" onclick="addToCart('Party Dress', 530, 'image/short-dress3.jpg')">Add to Cart</button>
+                    <span class="price">₱530.00</span>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="dress">
+                <div class="image-container">
+                    <img src="image/short-dress4.jpg" alt="Short Dress">
+                </div>
+                <div class="info">
+                    <h3>Cute Red Dress</h3>
+                    <p>Vintage Plus Size Dress With White Floral Print On Green Base And Ruffle Hem</p>
+                    <button class="add-btn" onclick="addToCart('Cute Red Dress', 350, 'image/short-dress4.jpg')">Add to Cart</button>
+                    <span class="price">₱350.00</span>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="dress">
+                <div class="image-container">
+                    <img src="image/short-dress5.jpg" alt="Short Dress">
+                </div>
+                <div class="info">
+                    <h3>Sweet Puff Dress</h3>
+                    <p>Women's Fashionable Elegant & Sweet Puff Sleeve Solid Color Cinched Waist Dress In Princess Style</p>
+                    <button class="add-btn" onclick="addToCart('Sweet Puff Dress', 700, 'image/short-dress5.jpg')">Add to Cart</button>
+                    <span class="price">₱700.00</span>
+                </div>
+            </div>
+
+             <div class="product-card" data-category="dress">
+                <div class="image-container">
+                    <img src="image/short-dress6.jpg" alt="Short Dress">
+                </div>
+                <div class="info">
+                    <h3>Elegant Rose Dress</h3>
+                    <p>Rose bonbon Élégant Collar Sans</p>
+                    <button class="add-btn" onclick="addToCart('Elegant Rose Dress', 950, 'image/short-dress6.jpg')">Add to Cart</button>
+                    <span class="price">₱950.00</span>
+                </div>
+            </div>
+
+             <div class="product-card" data-category="dress">
+                <div class="image-container">
+                    <img src="image/short-dress7.jpg" alt="Short Dress">
+                </div>
+                <div class="info">
+                    <h3>Neck Bowknot Dress</h3>
+                    <p>Summer Pink Asymmetrical Neck Bowknot Waist Short Dress With Pleats,Pastel Dresses For Women</p>
+                    <button class="add-btn" onclick="addToCart('Neck Bowknot Dress', 1000, 'image/short-dress7.jpg')">Add to Cart</button>
+                    <span class="price">₱1000.00</span>
+                </div>
+            </div>
+
+             <div class="product-card" data-category="dress">
+                <div class="image-container">
+                    <img src="image/short-dress8.jpg" alt="Short Dress">
+                </div>
+                <div class="info">
+                    <h3>Sweet Red Dress</h3>
+                    <p>Women's New Off Shoulder Asymmetrical Bow Sleeve Fitted Waist Mini Dress</p>
+                    <button class="add-btn" onclick="addToCart('Sweet Red Dress', 700, 'image/short-dress8.jpg')">Add to Cart</button>
+                    <span class="price">₱700.00</span>
+                </div>
+            </div>
+
+             <div class="product-card" data-category="dress">
+                <div class="image-container">
+                    <img src="image/short-dress9.jpg" alt="Short Dress">
+                </div>
+                <div class="info">
+                    <h3>Cute Birthday Dress</h3>
+                    <p>Plus Size Cute Cake Ruffled Trim Sleeveless Short Dress,Birthday Dresses For Women</p>
+                    <button class="add-btn" onclick="addToCart('Cute Birthday Dress', 800, 'image/short-dress9.jpg')">Add to Cart</button>
+                    <span class="price">₱800.00</span>
+                </div>
+            </div>
+
+             <div class="product-card" data-category="dress">
+                <div class="image-container">
+                    <img src="image/short-dress10.jpg" alt="Short Dress">
+                </div>
+                <div class="info">
+                    <h3>Elegant Everyday ware Dress</h3>
+                    <p>Simple and elegant everyday wear dress with a classic silhouette.</p>
+                    <button class="add-btn" onclick="addToCart('Elegant Everyday ware Dress', 700, 'image/short-dress10.jpg')">Add to Cart</button>
+                    <span class="price">₱700.00</span>
+                </div>
+            </div>
+
+             
+
+
+
+
+
+
+            <div class="product-card" data-category="pants">
+                <div class="image-container">
+                    <img src="image/DenimPants1.jpg" alt="Pants">
+                </div>
+                <div class="info">
+                    <h3>Denim Pants</h3>
+                    <p>Use for everyday pants</p>
+                    <button class="add-btn" onclick="addToCart('Denim Pants', 250, 'image/DenimPants1.jpg')">Add to Cart</button>
+                    <span class="price">₱250.00</span>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="pants">
+                <div class="image-container">
+                    <img src="image/DenimPants2.jpg" alt="Pants">
+                </div>
+                <div class="info">
+                    <h3>Light Blue Baggy Pants</h3>
+                    <p>Comfortable and stylish light blue baggy pants for casual wear.</p>
+                    <button class="add-btn" onclick="addToCart('Light Blue Baggy Pants', 250, 'image/DenimPants2.jpg')">Add to Cart</button>
+                    <span class="price">₱250.00</span>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="pants">
+                <div class="image-container">
+                    <img src="image/DenimPants3.jpg" alt="Pants">
+                </div>
+                <div class="info">
+                    <h3>Ripped Denim Pants</h3>
+                    <p>Stylish ripped denim pants for a trendy look.</p>
+                    <button class="add-btn" onclick="addToCart('Ripped Denim Pants', 300, 'image/DenimPants3.jpg')">Add to Cart</button>
+                    <span class="price">₱300.00</span>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="pants">
+                <div class="image-container">
+                    <img src="image/DenimPants4.jpg" alt="Pants">
+                </div>
+                <div class="info">
+                    <h3>Casual Ripped Denim Pants</h3>
+                    <p>Comfortable and stylish casual ripped denim pants for everyday wear.</p>
+                    <button class="add-btn" onclick="addToCart('Casual Ripped Denim Pants', 250, 'image/DenimPants4.jpg')">Add to Cart</button>
+                    <span class="price">₱250.00</span>
+                </div>
+            </div>
+        
+            <div class="product-card" data-category="pants">
+                <div class="image-container">
+                    <img src="image/DenimPants5.jpg" alt="Pants">
+                </div>
+                <div class="info">
+                    <h3>Navy Blue Denim Pants</h3>
+                    <p>Comfortable and stylish navy blue denim pants for everyday wear.</p>
+                    <button class="add-btn" onclick="addToCart('Navy Blue Denim Pants', 300, 'image/DenimPants5.jpg')">Add to Cart</button>
+                    <span class="price">₱300.00</span>
+                </div>
+            </div>
+        
+
+            <div class="product-card" data-category="pants">
+                <div class="image-container">
+                    <img src="image/FlairPants1.jpg" alt="Pants">
+                </div>
+                <div class="info">
+                    <h3>Flair Pants</h3>
+                    <p>Comfortable and stylish flair pants for everyday wear.</p>
+                    <button class="add-btn" onclick="addToCart('Flair Pants', 250, 'image/FlairPants1.jpg')">Add to Cart</button>
+                    <span class="price">₱250.00</span>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="pants">
+                <div class="image-container">
+                    <img src="image/FlairPants2.jpg" alt="Pants">
+                </div>
+                <div class="info">
+                    <h3>Denim Flair Pants</h3>
+                    <p>Good for casual wear and everyday comfort.</p>
+                    <button class="add-btn" onclick="addToCart('Denim Flair Pants', 300, 'image/FlairPants2.jpg')">Add to Cart</button>
+                    <span class="price">₱300.00</span>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="pants">
+                <div class="image-container">
+                    <img src="image/FlairPants3.jpg" alt="Pants">
+                </div>
+                <div class="info">
+                    <h3>Casual Flair Pants</h3>
+                    <p>Elegant and Formal Flair Pants for any occasion.</p>
+                    <button class="add-btn" onclick="addToCart('Casual Flair Pants', 350, 'image/FlairPants3.jpg')">Add to Cart</button>
+                    <span class="price">₱350.00</span>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="pants">
+                <div class="image-container">
+                    <img src="image/FlairPants4.jpg" alt="Pants">
+                </div>
+                <div class="info">
+                    <h3>White Flair Pants</h3>
+                    <p>Stylish white flair pants for a clean and modern look.</p>
+                    <button class="add-btn" onclick="addToCart('White Flair Pants', 250, 'image/FlairPants4.jpg')">Add to Cart</button>
+                    <span class="price">₱250.00</span>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="pants">
+                <div class="image-container">
+                    <img src="image/FlairPants5.jpg" alt="Pants">
+                </div>
+                <div class="info">
+                    <h3>Party Flair Pants</h3>
+                    <p>Perfect for special occasions and parties.</p>
+                    <button class="add-btn" onclick="addToCart('Party Flair Pants', 250, 'image/FlairPants5.jpg')">Add to Cart</button>
+                    <span class="price">₱250.00</span>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="pants">
+                <div class="image-container">
+                    <img src="image/Trouser1.jpg" alt="Pants">
+                </div>
+                <div class="info">
+                    <h3>Brown Trouser</h3>
+                    <p>Classic brown trousers for a timeless and professional look.</p>
+                    <button class="add-btn" onclick="addToCart('Brown Trouser', 350, 'image/Trouser1.jpg')">Add to Cart</button>
+                    <span class="price">₱350.00</span>
+                </div>
+            </div>
+
+             <div class="product-card" data-category="pants">
+                <div class="image-container">
+                    <img src="image/Trouser2.jpg" alt="Pants">
+                </div>
+                <div class="info">
+                    <h3>Gray Trouser</h3>
+                    <p>Stylish gray trousers for a modern and professional look.</p>
+                    <button class="add-btn" onclick="addToCart('Gray Trouser', 250, 'image/Trouser2.jpg')">Add to Cart</button>
+                    <span class="price">₱250.00</span>
+                </div>
+            </div>
+
+             <div class="product-card" data-category="pants">
+                <div class="image-container">
+                    <img src="image/Trouser3.jpg" alt="Pants">
+                </div>
+                <div class="info">
+                    <h3>Casual Trouser</h3>
+                    <p>Comfortable and stylish casual trousers for everyday wear.</p>
+                    <button class="add-btn" onclick="addToCart('Casual Trouser', 350, 'image/Trouser3.jpg')">Add to Cart</button>
+                    <span class="price">₱350.00</span>
+                </div>
+            </div>
+
+             <div class="product-card" data-category="pants">
+                <div class="image-container">
+                    <img src="image/Trouser4.jpg" alt="Pants">
+                </div>
+                <div class="info">
+                    <h3>Elegant Red Trouser</h3>
+                    <p>Elegant red trousers for a sophisticated and professional look.</p>
+                    <button class="add-btn" onclick="addToCart('Elegant Red Trouser', 450, 'image/Trouser4.jpg')">Add to Cart</button>
+                    <span class="price">₱450.00</span>
+                </div>
+            </div>
+
+             <div class="product-card" data-category="pants">
+                <div class="image-container">
+                    <img src="image/Trouser5.jpg" alt="Pants">
+                </div>
+                <div class="info">
+                    <h3>Black Casual Trouser</h3>
+                    <p>Stylish black casual trousers for a sleek and modern look.</p>
+                    <button class="add-btn" onclick="addToCart('Black Casual Trouser', 350, 'image/Trouser5.jpg')">Add to Cart</button>
+                    <span class="price">₱350.00</span>
+                </div>
+            </div>
+        
+        
+        
+
+
+
+
+            <div class="product-card" data-category="shoes">
+                <div class="image-container">
+                    <img src="image/Boots1.jpg" alt="Shoes">
+                </div>
+                <div class="info">
+                    <h3>Black Boots</h3>
+                    <p>Stylish black boots for a sleek and modern look.</p>
+                    <button class="add-btn" onclick="addToCart('Black Boots', 450, 'image/Boots1.jpg')">Add to Cart</button>
+                    <span class="price">₱450.00</span>
+                </div>
+            </div>
+
+
+            <div class="product-card" data-category="shoes">
+                <div class="image-container">
+                    <img src="image/Boots2.jpg" alt="Shoes">
+                </div>
+                <div class="info">
+                    <h3>High Black Boots</h3>
+                    <p>High black boots for a sophisticated and stylish look.</p>
+                    <button class="add-btn" onclick="addToCart('High Black Boots', 500, 'image/Boots2.jpg')">Add to Cart</button>
+                    <span class="price">₱500.00</span>
+                </div>
+            </div>
+
+
+            <div class="product-card" data-category="shoes">
+                <div class="image-container">
+                    <img src="image/Boots3.jpg" alt="Shoes">
+                </div>
+                <div class="info">
+                    <h3>Shiny Red Boots</h3>
+                    <p>Stylish shiny red boots for a bold and modern look.</p>
+                    <button class="add-btn" onclick="addToCart('Shiny Red Boots', 500, 'image/Boots3.jpg')">Add to Cart</button>
+                    <span class="price">₱500.00</span>
+                </div>
+            </div>
+
+
+            <div class="product-card" data-category="shoes">
+                <div class="image-container">
+                    <img src="image/Boots4.jpg" alt="Shoes">
+                </div>
+                <div class="info">
+                    <h3>High Floral Red Boots</h3>
+                    <p>High floral red boots for an elegant look.</p>
+                    <button class="add-btn" onclick="addToCart('High Floral Red Boots', 600, 'image/Boots4.jpg')">Add to Cart</button>
+                    <span class="price">₱600.00</span>
+                </div>
+            </div>
+
+
+            <div class="product-card" data-category="shoes">
+                <div class="image-container">
+                    <img src="image/Boots5.jpg" alt="Shoes">
+                </div>
+                <div class="info">
+                    <h3>Denim Boots</h3>
+                    <p>Stylish denim boots for a casual and trendy look.</p>
+                    <button class="add-btn" onclick="addToCart('Denim Boots', 450, 'image/Boots5.jpg')">Add to Cart</button>
+                    <span class="price">₱450.00</span>
+                </div>
+            </div>
+
+
+            <div class="product-card" data-category="shoes">
+                <div class="image-container">
+                    <img src="image/Flatshoes1.jpg" alt="Shoes">
+                </div>
+                <div class="info">
+                    <h3>Cute White Doll Shoes</h3>
+                    <p>Stylish cute white doll shoes for a playful and charming look.</p>
+                    <button class="add-btn" onclick="addToCart('Cute White Doll Shoes', 250, 'image/Flatshoes1.jpg')">Add to Cart</button>
+                    <span class="price">₱250.00</span>
+                </div>
+            </div>
+
+
+             <div class="product-card" data-category="shoes">
+                <div class="image-container">
+                    <img src="image/Flatshoes2.jpg" alt="Shoes">
+                </div>
+                <div class="info">
+                    <h3>Red Doll Shoes</h3>
+                    <p>Elegant red doll shoes</p>
+                    <button class="add-btn" onclick="addToCart('Red Doll Shoes', 300, 'image/Flatshoes2.jpg')">Add to Cart</button>
+                    <span class="price">₱300.00</span>
+                </div>
+            </div>
+
+
+             <div class="product-card" data-category="shoes">
+                <div class="image-container">
+                    <img src="image/Flatshoes3.jpg" alt="Shoes">
+                </div>
+                <div class="info">
+                    <h3>Red Loafer shoes</h3>
+                    <p>Trendy red loafer for casual wear.</p>
+                    <button class="add-btn" onclick="addToCart('Red Loafer shoes', 300, 'image/Flatshoes3.jpg')">Add to Cart</button>
+                    <span class="price">₱300.00</span>
+                </div>
+            </div>
+
+
+             <div class="product-card" data-category="shoes">
+                <div class="image-container">
+                    <img src="image/Flatshoes4.jpg" alt="Shoes">
+                </div>
+                <div class="info">
+                    <h3>Elegant Flat Shoes</h3>
+                    <p>Stylish elegant flat shoes for a sophisticated look.</p>
+                    <button class="add-btn" onclick="addToCart('Elegant Flat Shoes', 250, 'image/Flatshoes4.jpg')">Add to Cart</button>
+                    <span class="price">₱250.00</span>
+                </div>
+            </div>
+
+
+             <div class="product-card" data-category="shoes">
+                <div class="image-container">
+                    <img src="image/Flatshoes5.jpg" alt="Shoes">
+                </div>
+                <div class="info">
+                    <h3>White Loafer Shoes</h3>
+                    <p>Classic white loafer shoes for a timeless and elegant look.</p>
+                    <button class="add-btn" onclick="addToCart('White Loafer Shoes', 250, 'image/Flatshoes5.jpg')">Add to Cart</button>
+                    <span class="price">₱250.00</span>
+                </div>
+            </div>
+
+
+            <div class="product-card" data-category="shoes">
+                <div class="image-container">
+                    <img src="image/RubberShoes1.jpg" alt="Shoes">
+                </div>
+                <div class="info">
+                    <h3>Baby Pink Rubber Shoes</h3>
+                    <p>Comfortable baby pink rubber shoes for everyday wear.</p>
+                    <button class="add-btn" onclick="addToCart('Baby Pink Rubber Shoes', 250, 'image/RubberShoes1.jpg')">Add to Cart</button>
+                    <span class="price">₱250.00</span>
+                </div>
+            </div>
+
+             <div class="product-card" data-category="shoes">
+                <div class="image-container">
+                    <img src="image/RubberShoes2.jpg" alt="Shoes">
+                </div>
+                <div class="info">
+                    <h3>White Rubber Shoes</h3>
+                    <p>Perfect for casual and comfortable everyday wear.</p>
+                    <button class="add-btn" onclick="addToCart('White Rubber Shoes', 300, 'image/RubberShoes2.jpg')">Add to Cart</button>
+                    <span class="price">₱300.00</span>
+                </div>
+            </div>
+
+             <div class="product-card" data-category="shoes">
+                <div class="image-container">
+                    <img src="image/RubberShoes3.jpg" alt="Shoes">
+                </div>
+                <div class="info">
+                    <h3>Cute Pink Rubber Shoes</h3>
+                    <p>Good for school.</p>
+                    <button class="add-btn" onclick="addToCart('Cute Pink Rubber Shoes', 200, 'image/RubberShoes3.jpg')">Add to Cart</button>
+                    <span class="price">₱200.00</span>
+                </div>
+            </div>
+
+             <div class="product-card" data-category="shoes">
+                <div class="image-container">
+                    <img src="image/RubberShoes4.jpg" alt="Shoes">
+                </div>
+                <div class="info">
+                    <h3>Black Rubber Shoes</h3>
+                    <p>Stylish street ware.</p>
+                    <button class="add-btn" onclick="addToCart('Black Rubber Shoes', 250, 'image/RubberShoes4.jpg')">Add to Cart</button>
+                    <span class="price">₱250.00</span>
+                </div>
+            </div>
+
+             <div class="product-card" data-category="shoes">
+                <div class="image-container">
+                    <img src="image/RubberShoes5.jpg" alt="Shoes">
+                </div>
+                <div class="info">
+                    <h3>Pink Running Shoes</h3>
+                    <p>Perfect for running and sports activities.</p>
+                    <button class="add-btn" onclick="addToCart('Pink Running Shoes', 300, 'image/RubberShoes5.jpg')">Add to Cart</button>
+                    <span class="price">₱300.00</span>
+                </div>
+            </div>
+
+
+
+
+
+             <div class="product-card" data-category="accessories">
+                 <div class="image-container">
+                     <img src="image/Belt1.jpg" alt="Accessories">
+                 </div>
+                 <div class="info">
+                     <h3>Elegant Belt</h3>
+                     <p>Stylish and versatile belt for any outfit.</p>
+                        <button class="add-btn" onclick="addToCart('Elegant Belt', 150, 'image/Belt1.jpg')">Add to Cart</button>
+                     <span class="price">₱150.00</span>
+                 </div>
+             </div>
+
+
+              <div class="product-card" data-category="accessories">
+                 <div class="image-container">
+                     <img src="image/Belt2.jpg" alt="Accessories">
+                 </div>
+                 <div class="info">
+                     <h3>Gold Elegant  Belt</h3>
+                     <p>Beautiful gold-colored belt that adds elegance to any outfit.</p>
+                        <button class="add-btn" onclick="addToCart('Gold Elegant  Belt', 150, 'image/Belt2.jpg')">Add to Cart</button>
+                     <span class="price">₱150.00</span>
+                 </div>
+             </div>
+
+
+              <div class="product-card" data-category="accessories">
+                 <div class="image-container">
+                     <img src="image/Belt1.jpg" alt="Accessories">
+                 </div>
+                 <div class="info">
+                     <h3>Elegant Belt</h3>
+                     <p>Stylish and versatile belt for any outfit.</p>
+                        <button class="add-btn" onclick="addToCart('Elegant Belt', 150, 'image/Belt1.jpg')">Add to Cart</button>
+                     <span class="price">₱150.00</span>
+                 </div>
+             </div>
+
+
+              <div class="product-card" data-category="accessories">
+                 <div class="image-container">
+                     <img src="image/HairTie1.jpg" alt="Accessories">
+                 </div>
+                 <div class="info">
+                     <h3>Scrunchie</h3>
+                     <p>Soft and comfortable scrunchie for hair styling.</p>
+                        <button class="add-btn" onclick="addToCart('Scrunchie', 100, 'image/HairTie1.jpg')">Add to Cart</button>
+                     <span class="price">₱100.00</span>
+                 </div>
+             </div>
+
+              <div class="product-card" data-category="accessories">
+                 <div class="image-container">
+                     <img src="image/HairTie2.jpg" alt="Accessories">
+                 </div>
+                 <div class="info">
+                     <h3>Ribbon Hair Tie</h3>
+                     <p>Add elegance for your hair</p>
+                        <button class="add-btn" onclick="addToCart('Ribbon Hair Tie', 90, 'image/HairTie2.jpg')">Add to Cart</button>
+                     <span class="price">₱90.00</span>
+                 </div>
+             </div>
+
+              <div class="product-card" data-category="accessories">
+                 <div class="image-container">
+                     <img src="image/HairTie3.jpg" alt="Accessories">
+                 </div>
+                 <div class="info">
+                     <h3>Flower HairClips</h3>
+                     <p>Beautiful flower hair clips for styling your hair.</p>
+                        <button class="add-btn" onclick="addToCart('Flower HairClips', 45, 'image/HairTie3.jpg')">Add to Cart</button>
+                     <span class="price">₱45.00</span>
+                 </div>
+             </div>
+
+              <div class="product-card" data-category="accessories">
+                 <div class="image-container">
+                     <img src="image/HairTie4.jpg" alt="Accessories">
+                 </div>
+                 <div class="info">
+                     <h3>Head Band</h3>
+                     <p>Aesthetic head band that adds a touch of style to any outfit.</p>
+                        <button class="add-btn" onclick="addToCart('Head Band', 65, 'image/HairTie4.jpg')">Add to Cart</button>
+                     <span class="price">₱65.00</span>
+                 </div>
+             </div>
+
+              <div class="product-card" data-category="accessories">
+                 <div class="image-container">
+                     <img src="image/HairTie5.jpg" alt="Accessories">
+                 </div>
+                 <div class="info">
+                     <h3>Elegant Hair Clips</h3>
+                     <p>Elegant and stylish hair clips for everyday wear.</p>
+                        <button class="add-btn" onclick="addToCart('Elegant Hair Clips', 75, 'image/HairTie5.jpg')">Add to Cart</button>
+                     <span class="price">₱75.00</span>
+                 </div>
+             </div>
+
+
+              <div class="product-card" data-category="accessories">
+                 <div class="image-container">
+                     <img src="image/HandBag1.jpg" alt="Accessories">
+                 </div>
+                 <div class="info">
+                     <h3>White Elegant Handbag</h3>
+                     <p>Stylish and elegant white handbag for any occasion.</p>
+                        <button class="add-btn" onclick="addToCart('White Elegant Handbag', 200, 'image/HandBag1.jpg')">Add to Cart</button>
+                     <span class="price">₱200.00</span>
+                 </div>
+             </div>
+
+
+              <div class="product-card" data-category="accessories">
+                 <div class="image-container">
+                     <img src="image/HandBag2.jpg" alt="Accessories">
+                 </div>
+                 <div class="info">
+                     <h3>Cute Handbag</h3>
+                     <p>Adorable and cute handbag perfect for everyday use.</p>
+                        <button class="add-btn" onclick="addToCart('Cute Handbag', 150, 'image/HandBag2.jpg')">Add to Cart</button>
+                     <span class="price">₱150.00</span>
+                 </div>
+             </div>
+
+              <div class="product-card" data-category="accessories">
+                 <div class="image-container">
+                     <img src="image/HandBag3.jpg" alt="Accessories">
+                 </div>
+                 <div class="info">
+                     <h3>Pink Elegant Handbag</h3>
+                     <p>Elegant and stylish pink handbag for any occasion.</p>
+                        <button class="add-btn" onclick="addToCart('Pink Elegant Handbag', 250, 'image/HandBag3.jpg')">Add to Cart</button>
+                     <span class="price">₱250.00</span>
+                 </div>
+             </div>
+
+              <div class="product-card" data-category="accessories">
+                 <div class="image-container">
+                     <img src="image/HandBag4.jpg" alt="Accessories">
+                 </div>
+                 <div class="info">
+                     <h3>Blue Handbag</h3>
+                     <p>Stylish and elegant blue handbag for any occasion.</p>
+                        <button class="add-btn" onclick="addToCart('Blue Handbag', 300, 'image/HandBag4.jpg')">Add to Cart</button>
+                     <span class="price">₱300.00</span>
+                 </div>
+             </div>
+
+
+              <div class="product-card" data-category="accessories">
+                 <div class="image-container">
+                     <img src="image/HandBag5.jpg" alt="Accessories">
+                 </div>
+                 <div class="info">
+                     <h3>Brown Handbag</h3>
+                     <p>Good for any occasion.</p>
+                        <button class="add-btn" onclick="addToCart('Brown Handbag', 200, 'image/HandBag5.jpg')">Add to Cart</button>
+                     <span class="price">₱200.00</span>
+                 </div>
+             </div>
+
+
+              <div class="product-card" data-category="accessories">
+                 <div class="image-container">
+                     <img src="image/Hat1.jpg" alt="Accessories">
+                 </div>
+                 <div class="info">
+                     <h3>Beach Hat</h3>
+                     <p>Stylish and comfortable beach hat for sunny days.</p>
+                        <button class="add-btn" onclick="addToCart('Beach Hat', 200, 'image/Hat1.jpg')">Add to Cart</button>
+                     <span class="price">₱200.00</span>
+                 </div>
+             </div>
+
+              <div class="product-card" data-category="accessories">
+                 <div class="image-container">
+                     <img src="image/Hat2.jpg" alt="Accessories">
+                 </div>
+                 <div class="info">
+                     <h3>Trendy Pink Hat</h3>
+                     <p>TStreet wear hat.</p>
+                        <button class="add-btn" onclick="addToCart('Trendy Pink Hat', 200, 'image/Hat2.jpg')">Add to Cart</button>
+                     <span class="price">₱200.00</span>
+                 </div>
+             </div>
+
+              <div class="product-card" data-category="accessories">
+                 <div class="image-container">
+                     <img src="image/Hat3.jpg" alt="Accessories">
+                 </div>
+                 <div class="info">
+                     <h3>Bonnet Hat</h3>
+                     <p>Good for cold weather.</p>
+                        <button class="add-btn" onclick="addToCart('Bonnet Hat', 150, 'image/Hat3.jpg')">Add to Cart</button>
+                     <span class="price">₱150.00</span>
+                 </div>
+             </div>
+
+
+              <div class="product-card" data-category="accessories">
+                 <div class="image-container">
+                     <img src="image/Jewelry1.jpg" alt="Accessories">
+                 </div>
+                 <div class="info">
+                     <h3>Gold Necklace</h3>
+                     <p>Elegant and simple necklace</p>
+                        <button class="add-btn" onclick="addToCart('Gold Necklace', 300, 'image/Jewelry1.jpg')">Add to Cart</button>
+                     <span class="price">₱300.00</span>
+                 </div>
+             </div>
+
+             <div class="product-card" data-category="accessories">
+                 <div class="image-container">
+                     <img src="image/Jewelry2.jpg" alt="Accessories">
+                 </div>
+                 <div class="info">
+                     <h3>Earrings</h3>
+                     <p>Orange Blossom Gold Triangle Earrings</p>
+                        <button class="add-btn" onclick="addToCart('Earrings', 200, 'image/Jewelry2.jpg')">Add to Cart</button>
+                     <span class="price">₱200.00</span>
+                 </div>
+             </div>
+
+             <div class="product-card" data-category="accessories">
+                 <div class="image-container">
+                     <img src="image/Jewelry3.jpg" alt="Accessories">
+                 </div>
+                 <div class="info">
+                     <h3>Flower Style Jewelry</h3>
+                     <p>Gives elegant look.</p>
+                        <button class="add-btn" onclick="addToCart('Flower Style Jewelry', 150, 'image/Jewelry3.jpg')">Add to Cart</button>
+                     <span class="price">₱350.00</span>
+                 </div>
+             </div>
+
+             <div class="product-card" data-category="accessories">
+                 <div class="image-container">
+                     <img src="image/Jewelry4.jpg" alt="Accessories">
+                 </div>
+                 <div class="info">
+                     <h3>Gold Set Jewelry</h3>
+                     <p>5pcs_Set Exquisite Fashion Gold Stainless Steel Chain Butterfly Pendant Necklace Bracelet & Stud Earrings Ring Set For Girls As Daily Wear Jewelry Accessory Gift</p>
+                    <button class="add-btn" onclick="addToCart('Gold Set Jewelry', 500, 'image/Jewelry4.jpg')">Add to Cart</button>
+                     <span class="price">₱500.00</span>
+                 </div>
+             </div>
+
+             <div class="product-card" data-category="accessories">
+                 <div class="image-container">
+                     <img src="image/Jewelry6.jpg" alt="Accessories">
+                 </div>
+                 <div class="info">
+                     <h3>Gold Flowery Ring</h3>
+                     <p>An expressive gold ring comprised of fall leaves in a row</p>
+                    <button class="add-btn" onclick="addToCart('Gold Flowery Ring', 250, 'image/Jewelry6.jpg')">Add to Cart</button>
+                     <span class="price">₱250.00</span>
+                 </div>
+             </div>
+
+
+
+
+
+
+               <div class="product-card" data-category="skirt">
+                 <div class="image-container">
+                     <img src="image/LongSkirt1.jpg" alt="skirt">
+                 </div>
+                 <div class="info">
+                     <h3>Flowy Long Skirt</h3>
+                     <p>Gives Forest vibes.</p>
+                     <button class="add-btn" onclick="addToCart('Flowy Long Skirt', 250, 'image/LongSkirt1.jpg')">Add to Cart</button>
+                     <span class="price">₱250.00</span>
+                 </div>
+             </div>
+
+
+              <div class="product-card" data-category="skirt">
+                 <div class="image-container">
+                     <img src="image/LongSkirt2.jpg" alt="skirt">
+                 </div>
+                 <div class="info">
+                     <h3>Matcha Beach Skirt</h3>
+                     <p>Perfect for beach days and summer vibes.</p>
+                        <button class="add-btn" onclick="addToCart('Matcha Beach Skirt', 200, 'image/LongSkirt2.jpg')">Add to Cart</button>
+                     <span class="price">₱200.00</span>
+                 </div>
+             </div>
+
+
+              <div class="product-card" data-category="skirt">
+                 <div class="image-container">
+                     <img src="image/LongSkirt3.jpg" alt="skirt">
+                 </div>
+                 <div class="info">
+                     <h3>Sexy Long Skirt</h3>
+                     <p>Perfect for elegant and intimate occasions.</p>
+                    <button class="add-btn" onclick="addToCart('Sexy Long Skirt', 300, 'image/LongSkirt3.jpg')">Add to Cart</button>
+                     <span class="price">₱300.00</span>
+                 </div>
+             </div>
+
+
+              <div class="product-card" data-category="skirt">
+                 <div class="image-container">
+                     <img src="image/LongSkirt4.jpg" alt="skirt">
+                 </div>
+                 <div class="info">
+                     <h3>Black Long Skirt</h3>
+                     <p>Gives office girly vibes</p>
+                    <button class="add-btn" onclick="addToCart('Black Long Skirt', 300, 'image/LongSkirt4.jpg')">Add to Cart</button>
+                     <span class="price">₱300.00</span>
+                 </div>
+             </div>
+
+
+              <div class="product-card" data-category="skirt">
+                 <div class="image-container">
+                     <img src="image/LongSkirt5.jpg" alt="skirt">
+                 </div>
+                 <div class="info">
+                     <h3>Brown Fitted Long Skirt</h3>
+                     <p>Perfect for a professional and stylish look.</p>
+                    <button class="add-btn" onclick="addToCart('Brown Fitted Long Skirt', 250, 'image/LongSkirt5.jpg')">Add to Cart</button>
+                     <span class="price">₱250.00</span>
+                 </div>
+             </div>
+
+
+              <div class="product-card" data-category="skirt">
+                 <div class="image-container">
+                     <img src="image/ShortSkirt1.jpg" alt="skirt">
+                 </div>
+                 <div class="info">
+                     <h3>Formal Skirt</h3>
+                     <p>Perfect for professional and formal occasions.</p>
+                    <button class="add-btn" onclick="addToCart('Formal Skirt', 200, 'image/ShortSkirt1.jpg')">Add to Cart</button>
+                     <span class="price">₱200.00</span>
+                 </div>
+             </div>
+
+
+             <div class="product-card" data-category="skirt">
+                 <div class="image-container">
+                     <img src="image/ShortSkirt2.jpg" alt="skirt">
+                 </div>
+                 <div class="info">
+                     <h3>White Elengant Skirt</h3>
+                     <p>Gives clean girl look.</p>
+                    <button class="add-btn" onclick="addToCart('White Elengant Skirt', 250, 'image/ShortSkirt2.jpg')">Add to Cart</button>
+                     <span class="price">₱250.00</span>
+                 </div>
+             </div>
+
+
+             <div class="product-card" data-category="skirt">
+                 <div class="image-container">
+                     <img src="image/ShortSkirt3.jpg" alt="skirt">
+                 </div>
+                 <div class="info">
+                     <h3>Flowy Green Skirt</h3>
+                     <p>Good for party beach night</p>
+                    <button class="add-btn" onclick="addToCart('Flowy Green Skirt', 250, 'image/ShortSkirt3.jpg')">Add to Cart</button>
+                     <span class="price">₱250.00</span>
+                 </div>
+             </div>
+
+
+
+             <div class="product-card" data-category="skirt">
+                 <div class="image-container">
+                     <img src="image/ShortSkirt4.jpg" alt="skirt">
+                 </div>
+                 <div class="info">
+                     <h3>Black Flowy Skirt</h3>
+                     <p>Good for concert vibes.</p>
+                    <button class="add-btn" onclick="addToCart('Black Flowy Skirt', 250, 'image/ShortSkirt4.jpg')">Add to Cart</button>
+                     <span class="price">₱200.00</span>
+                 </div>
+             </div>
+
+
+
+             <div class="product-card" data-category="skirt">
+                 <div class="image-container">
+                     <img src="image/ShortSkirt5.jpg" alt="skirt">
+                 </div>
+                 <div class="info">
+                     <h3>Black Skirt</h3>
+                     <p>Gives elegant and simple look</p>
+                    <button class="add-btn" onclick="addToCart('Black Skirt', 300, 'image/ShortSkirt5.jpg')">Add to Cart</button>
+                     <span class="price">₱300.00</span>
+                 </div>
+             </div>
+
+        </div>
+    </main>
+
+<footer class="bottom-nav">
+    <button onclick="showHome()"><i class="fa-solid fa-house"></i><span>Home</span></button>
+    <button onclick="showMall()"><i class="fa-solid fa-store"></i><span>Mall</span></button>
+    <button onclick="showNotifications()"><i class="fa-solid fa-bell"></i><span>Notifications</span></button>
+    <button onclick="showProfile()"><i class="fa-solid fa-user"></i><span>Profile</span></button>
+</footer>
+
+
+
+    <div id="checkout-modal" class="modal-overlay" style="display: none;">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3>Order Summary</h3>
+            <button onclick="closeCheckout()" class="close-btn">&times;</button>
+        </div>
+        <div id="checkout-items-list" class="modal-body">
+            </div>
+        <div class="modal-footer">
+            <div class="total-row">
+                <span>Grand Total:</span>
+                <span id="modal-grand-total">₱0</span>
+            </div>
+            <button class="confirm-btn" onclick="confirmOrder()">Confirm Order</button>
+        </div>
+    </div>
+</div>
+
+<div id="message-view" class="page-overlay" style="display: none;">
+    <nav class="premium-nav">
+        <div class="nav-top-row">
+            <div class="nav-left">
+                <h2 id="nav-title">Messages</h2>
+            </div>
+        </div>
+    </nav>
+    
+    <div class="message-list">
+        <div class="chat-item" onclick="startChat('Chic Boutique Admin')">
+            <div class="avatar-pink">CB</div>
+            <div class="chat-info">
+                <h4>Chic Boutique Admin</h4>
+                <p>Status: Online</p>
+            </div>
+            <i class="fa-solid fa-chevron-right"></i>
+        </div>
+    </div>
+</div>
+
+    <script src="script.js"></script>
+</body>
+</html>
